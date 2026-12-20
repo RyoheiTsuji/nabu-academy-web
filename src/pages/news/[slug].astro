@@ -1,0 +1,28 @@
+---
+import { hasArticles } from '../../lib/news.ts'
+import { getCollection, render, type CollectionEntry } from 'astro:content'
+import Layout from '../../Layout.astro'
+import { articlePath, published } from '../../lib/site.ts'
+
+export async function getStaticPaths() {
+  const articles = hasArticles ? await getCollection('news') : []
+  return published(articles).map(article => ({
+    params: { slug: article.id }, props: { article },
+  }))
+}
+interface Props { article: CollectionEntry<'news'> }
+const { article } = Astro.props
+const { Content } = await render(article)
+const { title, description, date, category } = article.data
+const page = { path: articlePath(article), title: title + '｜NabuAcademy', h1: title, description }
+---
+<Layout page={page}>
+  <article class="reader article">
+    <div class="wrap">
+      <time datetime={date}>{date}</time>　{category}
+      <h1>{title}</h1>
+      <Content />
+      <a href="/news/">お知らせ一覧へ</a>
+    </div>
+  </article>
+</Layout>

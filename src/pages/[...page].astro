@@ -1,0 +1,13 @@
+---
+import Fixed from '../Fixed.astro'
+import { pages, type Page } from '../lib/pages.ts'
+
+export function getStaticPaths() {
+  return (Object.keys(pages) as Page[]).filter(id => id !== '404').map(id => ({
+    params: { page: pages[id].path.slice(1, -1) || undefined },
+    props: { id },
+  }))
+}
+interface Props { id: Page }
+---
+<Fixed id={Astro.props.id} />

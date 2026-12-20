@@ -1,0 +1,21 @@
+---
+import './styles/site.css'
+import { footer, header, metadata, type Meta } from './lib/shell.ts'
+import signature from './copy/signature.md?raw'
+
+interface Props { page: Meta }
+const { page } = Astro.props
+---
+<!doctype html>
+<html lang="ja" id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Fragment set:html={metadata(page)} />
+  </head>
+  <body>
+    <Fragment set:html={header(page)} />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Fragment set:html={footer(signature)} />
+  </body>
+</html>
