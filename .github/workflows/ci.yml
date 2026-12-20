@@ -50,3 +50,6 @@ jobs:
       - run: npm run build
       - run: npx --no-install playwright install chromium
       - run: npm run test:smoke
+        env:
+          # Use the runner's sandbox helper with Playwright's pinned Chromium.
+          CHROME_DEVEL_SANDBOX: /opt/google/chrome/chrome-sandbox
