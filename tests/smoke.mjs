@@ -76,7 +76,10 @@ try {
   const missing = await fetch(server.url+'/missing/')
   const page404 = await fetch(server.url+'/404.html')
   verify(missing.status === 404 && await missing.text() === await page404.text(), '404 response')
-  browser = await chromium.launch({chromiumSandbox:true})
+  const channel = process.env.PLAYWRIGHT_CHROMIUM_CHANNEL
+  verify(channel === undefined || channel === 'chrome', 'unsupported Chromium channel')
+  browser = await chromium.launch({chromiumSandbox:true, channel})
+  verify(browser.browserType().name() === 'chromium', 'Chromium engine')
   for (const width of [320,390,1440]) {
     for (const javaScriptEnabled of [true,false]) {
       const context = await browser.newContext({

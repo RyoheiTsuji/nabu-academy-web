@@ -48,8 +48,11 @@ jobs:
           package-manager-cache: false
       - run: npm ci
       - run: npm run build
-      - run: npx --no-install playwright install chromium
+      # The hosted Chrome stable channel has an Ubuntu sandbox profile.
+      - name: Prepare Playwright Chromium
+        run: |
+          npx --no-install playwright --version
+          google-chrome --version
       - run: npm run test:smoke
         env:
-          # Use the runner's sandbox helper with Playwright's pinned Chromium.
-          CHROME_DEVEL_SANDBOX: /opt/google/chrome/chrome-sandbox
+          PLAYWRIGHT_CHROMIUM_CHANNEL: chrome

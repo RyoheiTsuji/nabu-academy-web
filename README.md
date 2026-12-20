@@ -19,6 +19,8 @@ npm run test:smoke
 
 開発時は `npm run dev`、ビルド済みの画面確認には `npm run preview` を使います。プレビューはローカル端末でのみ受け付けます。
 
+画面検査は Playwright の Chromium をサンドボックス有効で起動します。ローカルでは同梱版を使い、Ubuntu の CI ではランナーに導入済みの Chrome 安定版を `chrome` チャンネルで使用します。
+
 ## コンテンツ
 
 固定ページの原稿は `src/copy/`、お知らせは `src/news/` の Markdown から生成します。お知らせの一覧、詳細、サイトマップに反映するのは `published: true` の記事のみです。非公開原稿はリポジトリに入れません。
