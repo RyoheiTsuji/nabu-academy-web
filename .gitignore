@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+*.log
+playwright-report/
+test-results/
+blob-report/
+evidence/
+input/
+private/
+tmp/
+*.zip
+*.tmp
+.DS_Store
