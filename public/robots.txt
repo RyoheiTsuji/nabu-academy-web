@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nabu-academy.com/sitemap.xml

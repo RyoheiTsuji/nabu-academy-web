@@ -1,0 +1,16 @@
+---
+import { hasArticles } from './lib/news.ts'
+import { getEntry, getCollection } from 'astro:content'
+import Layout from './Layout.astro'
+import { pages, type Page } from './lib/pages.ts'
+import { renderPage } from './lib/site.ts'
+
+interface Props { id: Page }
+const { id } = Astro.props
+const entry = await getEntry('copy', id)
+if (!entry?.body) throw new Error('Missing page copy')
+const news = hasArticles ? await getCollection('news') : []
+---
+<Layout page={pages[id]}>
+  <Fragment set:html={renderPage(id, entry.body, news)} />
+</Layout>
